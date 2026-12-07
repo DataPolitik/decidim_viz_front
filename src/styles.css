@@ -142,10 +142,9 @@ section {
 }
 
 .submenu_intro {
-  margin-top: var(--dv-space-4);
-  margin-left: var(--dv-space-6);
-  font-size: var(--dv-text-base);
-  color: var(--dv-text-muted);
+  margin-right: var(--dv-space-2);
+  font-size: var(--dv-text-xs);
+  color: var(--dv-gray-400);
 }
 
 /* Shared card surface, used by the page restyle */
@@ -183,19 +182,14 @@ section {
   font-family: var(--dv-font);
 }
 
-.p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link-active {
-  color: var(--dv-gray-900);
-}
-
 .p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link {
-  background-color: rgb(250, 239, 239) !important;
-  color: black;
+  background-color: transparent;
   border: none;
-  font-size: var(--dv-text-sm) !important;
+  font-size: var(--dv-text-sm);
 }
 
 .p-tabmenu-nav .p-menuitem-text {
-  font-size: var(--dv-text-sm) !important;
+  font-size: var(--dv-text-sm);
 }
 
 /* TabView */
