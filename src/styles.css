@@ -203,6 +203,10 @@ section {
 }
 
 .p-tabview .p-tabview-nav li .p-tabview-nav-link:not(.p-disabled):focus {
+  box-shadow: none;
+}
+
+.p-tabview .p-tabview-nav li .p-tabview-nav-link:not(.p-disabled):focus-visible {
   box-shadow: inset 0 0 0 0.2rem var(--dv-accent-ring);
 }
 

@@ -6,7 +6,7 @@
 }
 
 .graph_note{
-  font-size: 13px;
-  color: #666;
+  font-size: var(--dv-text-xs);
+  color: var(--dv-text-muted);
   margin: 4px 0 0 0;
 }

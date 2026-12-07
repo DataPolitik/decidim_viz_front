@@ -1,6 +1,25 @@
 .demographic_table--gini{
-  text-align: right;
-  margin-bottom: 10px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: var(--dv-space-1);
+  margin-bottom: var(--dv-space-2);
+  font-size: var(--dv-text-sm);
+  color: var(--dv-text-muted);
+}
+
+.demographic_table--gini span{
+  font-size: var(--dv-text-sm);
+}
+
+.demographic_table--gini span:last-child{
+  font-weight: 700;
+  color: var(--dv-gray-900);
+}
+
+.demographic_table--gini .additional_info{
+  cursor: help;
+  color: var(--dv-accent);
 }
 
 .stats_chart{
@@ -9,4 +28,37 @@
 
 h3{
   padding-left: 0px;
+}
+
+/* Table columns (moved from inline styles) */
+.col_title{
+  flex-basis: 70%;
+}
+
+.col_number{
+  flex-basis: 15%;
+  justify-content: flex-end;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th{
+  font-size: var(--dv-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.6rem 0.75rem;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr > td{
+  font-size: var(--dv-text-sm);
+  padding: 0.55rem 0.75rem;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover{
+  background: var(--dv-gray-50);
+}
+
+/* The chart / table switch: icon tabs on the left */
+:host ::ng-deep .p-tabview .p-tabview-nav li .p-tabview-nav-link{
+  padding: 0.6rem 0.9rem;
 }
