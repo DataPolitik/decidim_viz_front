@@ -3,19 +3,19 @@
 <div id="general_stats">
   <section id="summary">
     <p *ngIf="this.summary; else summaryPending" id="summary_participants">
-      <fa-icon [icon]="this.faUsers"></fa-icon> {{this.summary.participants }} {{'stats.participants' | translate}}
+      <fa-icon [icon]="this.faUsers"></fa-icon> <strong class="stat_value">{{this.summary.participants }}</strong> <span class="stat_label">{{'stats.participants' | translate}}</span>
     </p>
     <p *ngIf="this.summary; else summaryPending" id="summary_proposals">
-      <fa-icon [icon]="this.faLightbulb"></fa-icon> {{this.summary.proposals }} {{'stats.proposals_done' | translate}}
+      <fa-icon [icon]="this.faLightbulb"></fa-icon> <strong class="stat_value">{{this.summary.proposals }}</strong> <span class="stat_label">{{'stats.proposals_done' | translate}}</span>
     </p>
     <p *ngIf="this.categories; else still_loading">
-      <fa-icon [icon]="this.faDiagramProject"></fa-icon> {{this.categories.length }} {{'stats.categories' | translate}}
+      <fa-icon [icon]="this.faDiagramProject"></fa-icon> <strong class="stat_value">{{this.categories.length }}</strong> <span class="stat_label">{{'stats.categories' | translate}}</span>
     </p>
     <p *ngIf="this.participatoryProcessesCount !== undefined; else processesPending" id="summary_processes">
-      <fa-icon [icon]="this.faUsersBetweenLines"></fa-icon> {{this.participatoryProcessesCount }} {{'stats.started_participative_processes' | translate}}
+      <fa-icon [icon]="this.faUsersBetweenLines"></fa-icon> <strong class="stat_value">{{this.participatoryProcessesCount }}</strong> <span class="stat_label">{{'stats.started_participative_processes' | translate}}</span>
     </p>
     <p *ngIf="this.summary && languages; else summaryPending" id="summary_comments">
-      <fa-icon [icon]="this.faLanguage"></fa-icon> {{this.summary.comments }} {{'stats.comments_language' | translate}} {{this.languages.length }} {{'stats.languages' | translate}}
+      <fa-icon [icon]="this.faLanguage"></fa-icon> <strong class="stat_value">{{this.summary.comments }}</strong> <span class="stat_label">{{'stats.comments_language' | translate}} {{this.languages.length }} {{'stats.languages' | translate}}</span>
     </p>
   </section>
 </div>
@@ -79,7 +79,7 @@
         gini_title="stats.polarization"
         [title]="'stats.most_endorsed_proposals'"
         countColumnName="stats.endorsements"
-        fillColor="#E8A9A9"
+        fillColor="#13c2c7"
         countColumn="endorsements"
         titleColumn="position"
         typeColumnCount="category"
@@ -95,7 +95,7 @@
         countColumnName="stats.comments"
         [title]="'stats.most_commented_proposals'"
         countColumn="comments"
-        fillColor="#E8A9A9"
+        fillColor="#13c2c7"
         titleColumn="position"
         typeColumnCount="category"
         x_axis_title="{{'activities.histogram.proposal' | translate}}"
@@ -111,7 +111,7 @@
       countColumnName="stats.comments"
       [title]="'stats.most_active_users_by_comments'"
       countColumn="comments"
-      fillColor="#2B627F"
+      fillColor="#257de0"
       titleColumn="position"
       nameColumn="label"
       typeColumnCount="category"
@@ -129,7 +129,7 @@
       countColumnName="stats.proposals"
       [title]="'stats.most_commented_categories'"
       countColumn="comments"
-      fillColor="#2B627F"
+      fillColor="#257de0"
       titleColumn="name_en"
       typeColumnCount="category"
       [isProposal]=false
@@ -146,7 +146,7 @@
     countColumnName="stats.proposals"
     [title]="'stats.areas_with_more_proposals'"
     countColumn="categories"
-    fillColor="#2B627F"
+    fillColor="#257de0"
     titleColumn="name_en"
     typeColumnCount="category"
     x_axis_title="{{'activities.histogram.area' | translate}}"

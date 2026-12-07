@@ -1,0 +1,27 @@
+:host{
+  display: block;
+}
+
+div{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dv-space-2);
+  padding: var(--dv-space-5);
+  font-size: var(--dv-text-sm);
+  color: var(--dv-text-muted);
+  animation: dv-pulse 1.6s ease-in-out infinite;
+}
+
+fa-icon{
+  color: var(--dv-brand);
+}
+
+@keyframes dv-pulse{
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  div{ animation: none; }
+}

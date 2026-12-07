@@ -7,30 +7,29 @@
 
 #header{
   flex: none;
+  background-color: var(--dv-surface);
+  box-shadow: var(--dv-shadow-sm);
+  position: relative;
+  z-index: 1;
 }
 
 #header--menu{
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  /* As tall as the menu tabs, so the grey bar is even from edge to edge. */
+  gap: var(--dv-space-6);
   height: auto;
-  padding-right: 24px;
-  background-color: #8F9696;
+  padding: 0 var(--dv-space-5);
+  background-color: var(--dv-surface);
+  border-bottom: 1px solid var(--dv-border);
 }
 
 #header--submenu{
   width: 100vw;
-  background-color: rgb(250, 239, 239);
-  min-height: 5vh;
+  min-height: 2.75rem;
+  background-color: var(--dv-surface);
+  border-bottom: 1px solid var(--dv-border);
 }
-
-#footer{
-  border-top: solid 3px #FFE9D7;
-}
-
 
 #scrollable{
   flex: 1;
@@ -40,23 +39,25 @@
 
 #content{
   height: 88vh;
-  padding-right: 3vw;
+  max-width: 1600px;
+  margin: 0 auto;
+  /* Cards carry their own side margins, so no extra padding here. */
 }
 
-
+/* The wordmark sits first, on the left of the menu. */
 #right_side{
-  display: inline-block;
+  order: -1;
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
   white-space: nowrap;
-  font-family: Tahoma,Verdana,Segoe,sans-serif;
-  font-style: normal;
-  font-variant: small-caps;
-  font-weight: 400;
-  line-height: normal;
-  color: #FAEFEF;
 }
 
 #logo{
-  /* Smaller on narrow windows, so it fits next to the menu. */
-  font-size: clamp(20px, 2.6vw, 35px);
+  font-family: var(--dv-font);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--dv-brand);
 }

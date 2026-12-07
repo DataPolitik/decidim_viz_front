@@ -30,7 +30,7 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('#logo')?.textContent).toContain('Decidim.Viz');
+    expect(compiled.querySelector('#logo')?.textContent).toContain('Decidim.viz');
     expect(compiled.querySelector('app-navigation-menu')).not.toBeNull();
     expect(compiled.querySelector('#content router-outlet')).not.toBeNull();
   });

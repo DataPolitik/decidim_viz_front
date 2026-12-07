@@ -4,9 +4,8 @@ import { AgChartOptions } from 'ag-charts-community';
 import { Activities_History } from 'src/app/models/activities_history.model';
 import { ProcessPeriod } from 'src/app/models/process_period.model';
 import { capitalizeFirst } from 'src/app/utils/capitalize';
+import { CHART_THEME, PROCESS_END as END_COLOR, PROCESS_START as START_COLOR } from 'src/app/shared/chart-theme';
 
-const START_COLOR = '#2e7d32';
-const END_COLOR = '#c62828';
 /** A process line: which process, whether it marks its start or end, and where its hover strip goes. */
 interface ProcessLine {
   date: Date,
@@ -84,6 +83,7 @@ export class ActivitiesHistogramComponent implements OnChanges {
 
     this.options = {
       autoSize: true,
+      theme: CHART_THEME,
       title: {
         text: this.title,
       },

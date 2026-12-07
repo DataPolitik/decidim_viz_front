@@ -1,3 +1,4 @@
+import { CHART_THEME } from 'src/app/shared/chart-theme';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AgChartOptions, AgHistogramSeriesOptions } from 'ag-charts-community';
 import { Observable, Subscription } from 'rxjs';
@@ -26,6 +27,7 @@ export class InteractionHistogramComponent implements OnInit, OnDestroy {
 
   private generateOptions(title: string, xName: string, yName: string): AgChartOptions{
     return {
+      theme: CHART_THEME,
       title: {
         text: title,
       },

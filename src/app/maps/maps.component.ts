@@ -8,7 +8,8 @@ import { fromLonLat, transform } from 'ol/proj';
 import VectorLayer from 'ol/layer/Vector';
 import XyzSource from 'ol/source/XYZ';
 import VectorSource from 'ol/source/Vector';
-import {Circle, Fill, Icon, Style} from 'ol/style';
+import {Circle, Fill, Icon, Stroke, Style} from 'ol/style';
+import { BRAND } from 'src/app/shared/chart-theme';
 import { Proposal } from '../models/proposal.model';
 import { MAP_CONFIG } from '../config/map';
 
@@ -48,8 +49,9 @@ export class MapsComponent implements AfterViewInit, OnChanges, OnDestroy {
     image: new Circle({
       radius: 7,
       fill: new Fill({
-        color: 'green'
-      })
+        color: BRAND
+      }),
+      stroke: new Stroke({ color: '#ffffff', width: 2 })
     })
   });
 
