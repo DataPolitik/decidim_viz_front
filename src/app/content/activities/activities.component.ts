@@ -1,3 +1,4 @@
+import { CHART_THEME } from 'src/app/shared/chart-theme';
 import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { AgChartOptions, AgHierarchyChartOptions } from 'ag-charts-community';
 import { BehaviorSubject, Subscription } from 'rxjs';
@@ -255,6 +256,7 @@ export class ActivitiesComponent implements OnInit, OnDestroy {
 
   processLanguageTreemap() {
     this.languageTreeMapOptions = {
+      theme: CHART_THEME,
       data: this.languageCount,
       series: [
         {

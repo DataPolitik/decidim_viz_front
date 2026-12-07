@@ -6,6 +6,7 @@ import { AgChartOptions } from 'ag-charts-community';
 import { Gini } from 'src/app/models/abstract_dash.model';
 import { proposalTitle } from 'src/app/utils/proposal-title';
 import { capitalizeFirst } from 'src/app/utils/capitalize';
+import { CHART_THEME } from 'src/app/shared/chart-theme';
 
 @Component({
   selector: 'app-stats-dashboard',
@@ -68,6 +69,7 @@ export class StatsDashboardComponent<T> implements OnInit {
 
     this.options = {
         data: this.data,
+        theme: CHART_THEME,
         title: {
             text: this.translated_title,
         },

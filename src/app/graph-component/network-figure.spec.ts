@@ -29,7 +29,7 @@ describe('buildNetworkFigure', () => {
 
     const redEdges = lines.find(trace => trace.line.color === 'rgba(200,0,0,0.55)');
     const blueEdges = lines.find(trace => trace.line.color === 'rgba(0,0,200,0.55)');
-    const between = lines.find(trace => trace.line.color.startsWith('rgba(150'));
+    const between = lines.find(trace => trace.line.color.startsWith('rgba(148'));
     expect(segments(redEdges)).toBe(3);
     expect(segments(blueEdges)).toBe(1);
     expect(segments(between)).toBe(1);

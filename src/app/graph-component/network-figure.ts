@@ -1,4 +1,5 @@
 import { GraphResponse } from '../models/graph_response.model';
+import { FONT } from 'src/app/shared/chart-theme';
 
 export interface NetworkFigure {
   data: any[];
@@ -74,7 +75,7 @@ export function buildNetworkFigure(network: GraphResponse, title = '', showIsola
   if (between.x.length) {
     data.push({
       type: 'scatter', mode: 'lines', x: between.x, y: between.y,
-      line: { color: 'rgba(150,150,150,0.35)', width: 0.8 }, hoverinfo: 'skip',
+      line: { color: 'rgba(148,163,184,0.4)', width: 0.8 }, hoverinfo: 'skip',
     });
   }
   for (const edges of withinCommunity.values()) {
@@ -95,7 +96,7 @@ export function buildNetworkFigure(network: GraphResponse, title = '', showIsola
     const position = network.positions[id];
     nodes.x.push(position[0]);
     nodes.y.push(position[1]);
-    nodes.color.push(network.colors[id] ? rgba(network.colors[id], 1) : 'rgb(80,80,80)');
+    nodes.color.push(network.colors[id] ? rgba(network.colors[id], 1) : 'rgb(100,116,139)');
     nodes.text.push(connections === 1 ? '1 connection' : `${connections} connections`);
   }
   data.push({
@@ -109,6 +110,7 @@ export function buildNetworkFigure(network: GraphResponse, title = '', showIsola
     data,
     layout: {
       title: title ? { text: title } : undefined,
+      font: { family: FONT, color: '#334155', size: 13 },
       showlegend: false,
       hovermode: 'closest',
       autosize: true,
