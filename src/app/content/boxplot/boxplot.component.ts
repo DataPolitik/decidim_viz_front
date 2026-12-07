@@ -37,7 +37,11 @@ export class BoxplotComponent implements OnInit {
       y: this.dataInput,
       type: 'box',
       name: this.name,
-      boxpoints: this.boxpointsValue
+      boxpoints: this.boxpointsValue,
+      // Brand turquoise, with a darker outline of the same hue (see shared/chart-theme.ts).
+      fillcolor: 'rgba(19,194,199,0.25)',
+      line: { color: '#0b7f83', width: 1.5 },
+      marker: { color: '#13c2c7' },
     }]
    }
 

@@ -1,3 +1,4 @@
+import { CHART_THEME } from 'src/app/shared/chart-theme';
 import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { AgChartOptions } from 'ag-charts-community';
 import { BehaviorSubject, ignoreElements, Subscription } from 'rxjs';
@@ -178,6 +179,7 @@ export class StatsContentComponent implements OnInit, OnDestroy {
 
   processLanguageTreemap() {
     this.languageTreeMapOptions = {
+      theme: CHART_THEME,
       data: this.languageCount,
       series: [
         {
@@ -206,6 +208,7 @@ export class StatsContentComponent implements OnInit, OnDestroy {
 
   processCommentsTimeTreemap() {
     this.commentsStructureTreeMapOptions = {
+      theme: CHART_THEME,
       data: this.commentsTimesCount,
       series: [
         {
@@ -230,6 +233,7 @@ export class StatsContentComponent implements OnInit, OnDestroy {
 
   processCommentsActiveInactiveUsersTreemap() {
     this.activeInactiveUsersTreeMapOptions = {
+      theme: CHART_THEME,
       data: this.activeInactiveUsers,
       series: [
         {
