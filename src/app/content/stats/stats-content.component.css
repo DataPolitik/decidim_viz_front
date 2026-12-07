@@ -1,57 +1,66 @@
-#filters{
-  display: flex;
-  font-size: var(--dv-text-sm);
-  justify-content: center;
+/* ---- Sections: Comments, Proposals, Users ---- */
+#general_stats{
+  padding: 0 var(--dv-space-5) var(--dv-space-7);
 }
 
-#filters span{
-  margin-left: 10px;
-  margin-right: 19px;
-}
-
-.histogram_chart{
-  width: 90%;
-  height: 70%;
-}
-
-.treemap{
-  position: inherit !important;
-  height: 576px;
-  width: 962px;
-  max-width: 100%;
-  display: inline-block;
-}
-
-/* Each chart sits on its own card. */
-.demographic_table{
-  text-align: center;
-  padding: 0 var(--dv-space-5);
-}
-
-.demographic_table > div{
+.stats_section{
   margin-top: var(--dv-space-5);
-  padding: var(--dv-space-2) var(--dv-space-5) var(--dv-space-5);
+}
+
+.stats_section .new_section{
+  padding-top: 0;
+}
+
+.stats_section__title{
+  padding: var(--dv-space-4) 0 var(--dv-space-3);
+}
+
+/* Compact cards, side by side: about three per row on a laptop, one on a phone. */
+.stats_grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--dv-space-4);
+}
+
+.stats_card{
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--dv-space-4) var(--dv-space-5) var(--dv-space-4);
   background: var(--dv-surface);
   border: 1px solid var(--dv-border);
   border-radius: var(--dv-radius);
   box-shadow: var(--dv-shadow-sm);
-  overflow-x: auto;
 }
 
-.demographic_table h2{
-  padding-left: 0;
-  text-align: left;
+.stats_card h3{
+  margin: 0 0 var(--dv-space-2);
+  padding: 0;
+  min-height: 2.6em;
+  font-size: var(--dv-text-base);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--dv-gray-800);
 }
 
-#internal_navigation{
-  padding-left: 10px;
-  margin-top: 25px;
-  margin-left: 10px;
+/* Ring charts: sized by the card instead of a fixed 962 x 576. */
+.treemap{
+  position: relative !important;
+  display: block;
+  width: 100%;
+  height: 320px;
+}
+
+.box{
+  display: block;
+  width: 100%;
+}
+
+.additional_info a{
+  margin-left: var(--dv-space-1);
   font-size: var(--dv-text-sm);
-}
-
-.internal_navigation__text{
-  font-size: var(--dv-text-sm);
+  color: var(--dv-accent);
+  text-decoration: none;
 }
 
 .internal_navigation__link{
@@ -63,27 +72,5 @@
 }
 
 .internal_navigation__link:link{
-  text-decoration: none;
-}
-
-.title_with_anchor h2{
-  display: inline-block;
-  margin-left: 0;
-  padding: 0;
-  vertical-align: middle;
-}
-
-.box{
-  display: inline-block;
-}
-
-.graph_element{
-  margin-top: var(--dv-space-5);
-}
-
-.additional_info a{
-  margin-left: var(--dv-space-1);
-  font-size: var(--dv-text-base);
-  color: var(--dv-accent);
   text-decoration: none;
 }
