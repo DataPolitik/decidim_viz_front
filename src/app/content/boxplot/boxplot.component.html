@@ -1,1 +1,2 @@
-<plotly-plot *ngIf="this.dataInput && this.data" [data]="this.data" [layout]="this.layout"></plotly-plot>
+<plotly-plot *ngIf="this.dataInput && this.data" [data]="this.data" [layout]="this.layout"
+  [useResizeHandler]="true" [style]="{ position: 'relative', width: '100%' }"></plotly-plot>

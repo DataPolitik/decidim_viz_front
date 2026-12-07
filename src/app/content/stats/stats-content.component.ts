@@ -185,9 +185,12 @@ export class StatsContentComponent implements OnInit, OnDestroy {
         {
           type: 'pie',
           angleKey: 'size',
-          innerRadiusOffset: -70,
+          innerRadiusOffset: -60,
           sectorLabelKey: 'name',
+          // Names the legend entries; the slices are too small for labels inside them.
+          calloutLabelKey: 'name',
           sectorLabel: {
+            enabled: false,
               formatter: ({ datum, sectorLabelKey, angleKey }) => {
                   if(sectorLabelKey){
                     if(sectorLabelKey){
@@ -214,9 +217,12 @@ export class StatsContentComponent implements OnInit, OnDestroy {
         {
           type: 'pie',
           angleKey: 'size',
-          innerRadiusOffset: -110,
+          innerRadiusOffset: -60,
           sectorLabelKey: 'name',
-          sectorLabel:{
+          // Names the legend entries; the slices are too small for labels inside them.
+          calloutLabelKey: 'name',
+          sectorLabel: {
+            enabled: false,
             formatter: ({ datum, sectorLabelKey, angleKey }) => {
               if(sectorLabelKey){
                 return datum[sectorLabelKey];
@@ -239,9 +245,12 @@ export class StatsContentComponent implements OnInit, OnDestroy {
         {
           type: 'pie',
           angleKey: 'size',
-          innerRadiusOffset: -110,
+          innerRadiusOffset: -60,
           sectorLabelKey: 'name',
-          sectorLabel:{
+          // Names the legend entries; the slices are too small for labels inside them.
+          calloutLabelKey: 'name',
+          sectorLabel: {
+            enabled: false,
             formatter: ({ datum, sectorLabelKey, angleKey }) => {
               if(sectorLabelKey){
                 const name = datum[sectorLabelKey];

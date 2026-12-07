@@ -77,9 +77,11 @@ export const CHART_THEME: AgChartTheme = {
         strokes: [INK.surface],
         strokeWidth: 2,
         sectorLabel: { fontFamily: FONT, color: INK.text },
-        calloutLabel: { fontFamily: FONT, color: INK.text },
+        // Small rings name their slices in the legend, not in callouts.
+        calloutLabel: { enabled: false, fontFamily: FONT, color: INK.text },
         calloutLine: { colors: [INK.axis] },
       },
+      legend: { enabled: true, position: 'bottom', item: { marker: { shape: 'circle', size: 10 }, label: { fontFamily: FONT, fontSize: 12, color: INK.muted } } },
     },
   },
 };
