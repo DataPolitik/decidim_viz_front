@@ -34,9 +34,13 @@ export const INK = {
   surface: '#ffffff',
 };
 
-/** Process start / end markers: green and red, as before, in the token shades (--dv-success / --dv-danger). */
-export const PROCESS_START = '#15803d';
-export const PROCESS_END = '#b91c1c';
+/**
+ * Process start / end markers: reference lines, so they stay recessive slate
+ * greys and the turquoise data leads. Start is solid and darker (--dv-gray-500);
+ * end is dashed and lighter (--dv-gray-400).
+ */
+export const PROCESS_START = '#64748b';
+export const PROCESS_END = '#94a3b8';
 
 export const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
