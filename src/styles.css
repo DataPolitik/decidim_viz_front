@@ -3,81 +3,303 @@
 @import '~primeng/resources/primeng.min.css';
 @import '~primeng/resources/themes/saga-blue/theme.css';
 
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+:root {
+  /* Neutrals */
+  --dv-gray-0: #ffffff;
+  --dv-gray-50: #f8fafc;
+  --dv-gray-100: #f1f5f9;
+  --dv-gray-200: #e2e8f0;
+  --dv-gray-300: #cbd5e1;
+  --dv-gray-400: #94a3b8;
+  --dv-gray-500: #64748b;
+  --dv-gray-600: #475569;
+  --dv-gray-700: #334155;
+  --dv-gray-800: #1e293b;
+  --dv-gray-900: #0f172a;
 
-body{
+  /* Accent (the one brand colour) */
+  --dv-accent: #0e7490;
+  --dv-accent-hover: #155e75;
+  --dv-accent-soft: #e6f4f7;
+  --dv-accent-ring: rgba(14, 116, 144, 0.25);
+
+  /* Semantic colours */
+  --dv-bg: var(--dv-gray-50);
+  --dv-surface: var(--dv-gray-0);
+  --dv-border: var(--dv-gray-200);
+  --dv-text: var(--dv-gray-800);
+  --dv-text-muted: var(--dv-gray-500);
+  --dv-success: #15803d;
+  --dv-danger: #b91c1c;
+
+  /* Spacing scale */
+  --dv-space-1: 0.25rem;
+  --dv-space-2: 0.5rem;
+  --dv-space-3: 0.75rem;
+  --dv-space-4: 1rem;
+  --dv-space-5: 1.5rem;
+  --dv-space-6: 2rem;
+  --dv-space-7: 3rem;
+
+  /* Shape */
+  --dv-radius-sm: 6px;
+  --dv-radius: 10px;
+  --dv-radius-lg: 14px;
+  --dv-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --dv-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  /* Typography */
+  --dv-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --dv-text-xs: 0.75rem;
+  --dv-text-sm: 0.875rem;
+  --dv-text-base: 0.95rem;
+  --dv-text-lg: 1.125rem;
+  --dv-text-xl: 1.375rem;
+  --dv-text-2xl: 1.75rem;
+
+  /* Map PrimeNG's own variables onto the tokens */
+  --primary-color: var(--dv-accent);
+  --primary-color-text: #ffffff;
+  --text-color: var(--dv-text);
+  --text-color-secondary: var(--dv-text-muted);
+  --font-family: var(--dv-font);
+  --border-radius: var(--dv-radius-sm);
+  --surface-ground: var(--dv-bg);
+  --surface-card: var(--dv-surface);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+html {
+  font-size: 16px;
+}
+
+body {
   overflow-y: hidden;
   overflow-x: hidden;
-  background-color: white;
+  background-color: var(--dv-bg);
+  color: var(--dv-text);
+  font-family: var(--dv-font);
+  font-size: var(--dv-text-base);
+  line-height: 1.55;
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, p, span, blockquote, pre {
+  font-family: var(--dv-font);
+  font-style: normal;
+  font-variant: normal;
+}
 
-h1 { font-family: Verdana, Geneva, sans-serif; font-size: 35px; font-style: normal; font-variant: small-caps; font-weight: 700; line-height: 23px; }
-h2 { font-family: Verdana, Geneva, sans-serif; font-size: 32px; font-style: normal; font-variant: small-caps; font-weight: 700; line-height: 23px; }
-h3 { font-family: Verdana, Geneva, sans-serif; font-size: 23px; font-style: normal; font-variant: normal; font-weight: 550; line-height: 23px; }
-p { font-family: Verdana, Geneva, sans-serif; font-size: 20px; font-style: normal; font-variant: normal; font-weight: 400; line-height: 23px; }
-span { font-family: Verdana, Geneva, sans-serif; font-size: 20px; font-style: normal; font-variant: normal; font-weight: 400; line-height: 23px; }
-blockquote { font-family: Verdana, Geneva, sans-serif; font-size: 24px; font-style: normal; font-variant: normal; font-weight: 400; line-height: 23px; }
-pre { font-family: Verdana, Geneva, sans-serif; font-size: 21px; font-style: normal; font-variant: normal; font-weight: 400; line-height: 23px; }
+h1 { font-size: var(--dv-text-2xl); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+h2 { font-size: var(--dv-text-xl); font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; color: var(--dv-gray-900); }
+h3 { font-size: var(--dv-text-lg); font-weight: 600; line-height: 1.35; color: var(--dv-gray-800); }
+p, span { font-size: var(--dv-text-base); font-weight: 400; line-height: 1.55; }
+blockquote { font-size: var(--dv-text-lg); line-height: 1.55; color: var(--dv-text-muted); }
+pre { font-size: var(--dv-text-sm); line-height: 1.5; }
 
-h2{
-  padding-top: 20px;
-  padding-bottom: 20px;
+a {
+  color: var(--dv-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--dv-accent-hover);
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dv-accent);
+  outline-offset: 2px;
+}
+
+h2 {
+  padding-top: var(--dv-space-5);
+  padding-bottom: var(--dv-space-3);
   padding-left: 2vw;
+  margin: 0;
 }
 
-h3{
-  padding-top: 10px;
-  padding-bottom: 10px;
+h3 {
+  padding-top: var(--dv-space-3);
+  padding-bottom: var(--dv-space-2);
+  padding-left: 5vw;
+  margin: 0;
+}
+
+section {
   padding-left: 5vw;
 }
 
-section{
-  padding-left: 5vw;
-}
-
-.new_section{
+.new_section {
   padding-top: 4vh;
 }
 
-.submenu_intro{
-  margin-top: 15px;
-  margin-left: 35px;
-  font-size: 21px;
+.submenu_intro {
+  margin-top: var(--dv-space-4);
+  margin-left: var(--dv-space-6);
+  font-size: var(--dv-text-base);
+  color: var(--dv-text-muted);
 }
 
+/* Shared card surface, used by the page restyle */
+.card {
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius);
+  box-shadow: var(--dv-shadow-sm);
+  padding: var(--dv-space-5);
+}
 
-
-#submenu{
+/* ------------------------------------------------------------------
+   Submenu (rendered by the sub-header)
+   ------------------------------------------------------------------ */
+#submenu {
   display: flex;
   align-items: left;
   text-align: center;
   margin: 0 auto;
 }
 
-#submenu__title{
-  font-size: 20px;
+#submenu__title {
+  font-size: var(--dv-text-base);
 }
 
-.submenu__element{
+.submenu__element {
   background-color: transparent;
 }
 
-.p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link-active{
-  color: black;
+/* ------------------------------------------------------------------
+   PrimeNG: recolour the components the app uses to the accent.
+   The saga-blue theme hardcodes its blue, so these override it.
+   ------------------------------------------------------------------ */
+.p-component {
+  font-family: var(--dv-font);
 }
 
- .p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link {
+.p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link-active {
+  color: var(--dv-gray-900);
+}
+
+.p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link {
   background-color: rgb(250, 239, 239) !important;
   color: black;
   border: none;
-  font-size: 15px !important;
+  font-size: var(--dv-text-sm) !important;
 }
-
 
 .p-tabmenu-nav .p-menuitem-text {
-  font-size: 15px !important;
+  font-size: var(--dv-text-sm) !important;
 }
 
+/* TabView */
+.p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+  color: var(--dv-accent);
+  border-color: var(--dv-accent);
+}
 
+.p-tabview .p-tabview-nav li .p-tabview-nav-link:not(.p-disabled):focus {
+  box-shadow: inset 0 0 0 0.2rem var(--dv-accent-ring);
+}
+
+/* Focus rings */
+.p-inputtext:enabled:focus,
+.p-dropdown:not(.p-disabled).p-focus,
+.p-checkbox .p-checkbox-box.p-focus,
+.p-button:focus,
+.p-datepicker table td > span:focus,
+.p-link:focus {
+  box-shadow: 0 0 0 0.2rem var(--dv-accent-ring);
+  border-color: var(--dv-accent);
+}
+
+.p-inputtext:enabled:hover,
+.p-dropdown:not(.p-disabled):hover,
+.p-checkbox .p-checkbox-box:hover {
+  border-color: var(--dv-accent);
+}
+
+/* Checkbox */
+.p-checkbox .p-checkbox-box.p-highlight,
+.p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-highlight:hover {
+  background: var(--dv-accent);
+  border-color: var(--dv-accent);
+}
+
+/* Buttons (e.g. the calendar's icon button) */
+.p-button {
+  background: var(--dv-accent);
+  border-color: var(--dv-accent);
+}
+
+.p-button:enabled:hover {
+  background: var(--dv-accent-hover);
+  border-color: var(--dv-accent-hover);
+}
+
+/* Calendar */
+.p-datepicker table td > span.p-highlight,
+.p-datepicker .p-yearpicker .p-yearpicker-year.p-highlight,
+.p-datepicker .p-monthpicker .p-monthpicker-month.p-highlight {
+  background: var(--dv-accent-soft);
+  color: var(--dv-accent-hover);
+}
+
+.p-datepicker table td.p-datepicker-today > span {
+  background: var(--dv-gray-200);
+}
+
+.p-datepicker .p-datepicker-header .p-datepicker-title button:enabled:hover {
+  color: var(--dv-accent);
+}
+
+/* Dropdown */
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+  background: var(--dv-accent-soft);
+  color: var(--dv-accent-hover);
+}
+
+/* Menu, chips, tooltips */
+.p-menu .p-menuitem-link:focus {
+  box-shadow: inset 0 0 0 0.15rem var(--dv-accent-ring);
+}
+
+.p-chip {
+  background: var(--dv-gray-100);
+  color: var(--dv-gray-700);
+}
+
+.p-tooltip .p-tooltip-text {
+  background: var(--dv-gray-800);
+  font-size: var(--dv-text-sm);
+  border-radius: var(--dv-radius-sm);
+}
+
+/* Table */
+.p-datatable .p-datatable-thead > tr > th {
+  background: var(--dv-gray-50);
+  color: var(--dv-gray-600);
+  font-weight: 600;
+  border-color: var(--dv-border);
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  border-color: var(--dv-border);
+}
+
+.p-datatable .p-datatable-tbody > tr.p-highlight {
+  background: var(--dv-accent-soft);
+  color: var(--dv-accent-hover);
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background: var(--dv-accent-soft);
+  border-color: var(--dv-accent-soft);
+  color: var(--dv-accent-hover);
+}
