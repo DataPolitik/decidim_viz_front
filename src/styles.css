@@ -28,7 +28,8 @@
   --dv-accent: #0b7f83;
   --dv-accent-hover: #09686b;
   --dv-accent-soft: #e7f9fa;
-  --dv-accent-ring: rgba(19, 194, 199, 0.35);
+  /* Focus rings: the text accent, solid, so they clear 3:1 on white (4.8:1). */
+  --dv-accent-ring: var(--dv-accent);
 
   /* Semantic colours */
   --dv-bg: var(--dv-gray-50);
@@ -119,7 +120,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--dv-brand);
+  outline: 2px solid var(--dv-accent);
   outline-offset: 2px;
 }
 
@@ -207,7 +208,7 @@ section {
 }
 
 .p-tabview .p-tabview-nav li .p-tabview-nav-link:not(.p-disabled):focus-visible {
-  box-shadow: inset 0 0 0 0.2rem var(--dv-accent-ring);
+  box-shadow: inset 0 0 0 2px var(--dv-accent-ring);
 }
 
 /* Focus rings */
@@ -217,7 +218,7 @@ section {
 .p-button:focus,
 .p-datepicker table td > span:focus,
 .p-link:focus {
-  box-shadow: 0 0 0 0.2rem var(--dv-accent-ring);
+  box-shadow: 0 0 0 2px var(--dv-accent-ring);
   border-color: var(--dv-accent);
 }
 
@@ -269,7 +270,7 @@ section {
 
 /* Menu, chips, tooltips */
 .p-menu .p-menuitem-link:focus {
-  box-shadow: inset 0 0 0 0.15rem var(--dv-accent-ring);
+  box-shadow: inset 0 0 0 2px var(--dv-accent-ring);
 }
 
 .p-chip {

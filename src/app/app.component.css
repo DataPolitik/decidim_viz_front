@@ -41,7 +41,7 @@
   height: 88vh;
   max-width: 1600px;
   margin: 0 auto;
-  padding-right: 3vw;
+  /* Cards carry their own side margins, so no extra padding here. */
 }
 
 /* The wordmark sits first, on the left of the menu. */
