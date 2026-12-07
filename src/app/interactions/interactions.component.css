@@ -10,19 +10,25 @@
 }
 
 .network_info{
-  margin-top: 20px;
+  margin-top: var(--dv-space-4);
   white-space: nowrap;
+  font-size: var(--dv-text-sm);
+  color: var(--dv-text-muted);
 }
 
 .additional_info{
   cursor: help;
   margin-right: 0.3em;
+  color: var(--dv-accent);
 }
 
 #legend{
-  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--dv-space-2);
+  margin: var(--dv-space-5) auto 0;
   text-align: center;
-  margin-top: 3vh;
 }
 
 #content{
@@ -34,7 +40,19 @@
 }
 
 .population_legend_entry{
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dv-space-1);
+  padding: 0.2rem 0.6rem 0.2rem 0.35rem;
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: 999px;
+}
+
+.population_legend_entry span{
+  font-size: var(--dv-text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--dv-gray-700);
 }
 
 .graph{
@@ -64,27 +82,22 @@
   width: 12px;
   height: 12px;
   display: inline-block;
+  border-radius: 3px;
+  vertical-align: middle;
 }
 
 .target_color_legend{
-  width: 22px;
-  height: 22px;
+  width: 14px;
+  height: 14px;
   display: inline-block;
-  margin-bottom: 2px;
-  margin-right: 4px;
-  vertical-align: top;
+  border-radius: 50%;
 }
 
 .target_text_legend{
-  width: 41px;
-  height: 22px;
   display: inline-block;
-  margin-bottom: 2px;
-  margin-right: 16px;
-  vertical-align: top;
-  margin-left: 12px;
-  font-size: 20px;
-  font-weight: 300;
+  padding-left: var(--dv-space-1);
+  font-size: var(--dv-text-sm);
+  color: var(--dv-text-muted);
 }
 
 /* The cards wrap in rows and each row is centred, so there is no blank band on the right. */
@@ -98,13 +111,66 @@
 
 .community_card{
   display: inline-block;
-  width: 450px;
-  margin: 15px;
+  width: 420px;
+  margin: var(--dv-space-3);
+}
+
+:host ::ng-deep .community_card .p-card{
+  height: 100%;
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius);
+  box-shadow: var(--dv-shadow-sm);
+}
+
+:host ::ng-deep .community_card .p-card-header h3{
+  padding: var(--dv-space-4) var(--dv-space-5) 0;
+  font-size: var(--dv-text-lg);
+}
+
+:host ::ng-deep .community_card .p-card-body{
+  padding: var(--dv-space-2) var(--dv-space-5) var(--dv-space-4);
+}
+
+:host ::ng-deep .community_card .p-card-content{
+  padding: 0;
+}
+
+:host ::ng-deep .community_card .p-card-content ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--dv-text-sm);
+  color: var(--dv-gray-700);
+}
+
+:host ::ng-deep .community_card .p-card-content li{
+  padding: 0.15rem 0;
+}
+
+:host ::ng-deep .community_card .p-card-footer{
+  padding: var(--dv-space-3) 0 0;
+  border-top: 1px solid var(--dv-border);
+}
+
+:host ::ng-deep .community_card h4{
+  margin: 0 0 var(--dv-space-2);
+  font-size: var(--dv-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dv-text-muted);
 }
 
 .proposal_list{
   height: 120px;
-  overflow-y: scroll;
+  overflow-y: auto;
+  margin: 0;
+  padding-left: var(--dv-space-4);
+  font-size: var(--dv-text-sm);
+}
+
+.proposal_list li{
+  padding: 0.15rem 0;
 }
 
 

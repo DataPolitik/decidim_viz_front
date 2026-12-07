@@ -20,23 +20,23 @@
       <p-table [value]="this.data" [scrollable]="true" scrollHeight="500px" responsiveLayout="scroll">
         <ng-template pTemplate="header">
             <tr>
-                <th pResizableColumn style="flex-basis:70%">{{'stats.title' | translate}}</th>
-                <th pResizableColumn style="flex-basis:15%">{{countColumnName | translate}}</th>
-                <th pResizableColumn style="flex-basis:15%">{{'stats.gini_contribution' | translate}} {{this.gini_title | translate | lowercase}}</th>
+                <th pResizableColumn class="col_title">{{'stats.title' | translate}}</th>
+                <th pResizableColumn class="col_number">{{countColumnName | translate}}</th>
+                <th pResizableColumn class="col_number">{{'stats.gini_contribution' | translate}} {{this.gini_title | translate | lowercase}}</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-element let-i="rowIndex">
             <tr>
-              <td *ngIf="this.isProposal" style="flex-basis:70%">
+              <td *ngIf="this.isProposal" class="col_title">
                 <a [routerLink]="['/proposal/' + element.id]"  title="Ir a la propuesta">{{proposalTitle(element)}}</a>
               </td>
-              <td *ngIf="!this.isProposal" style="flex-basis:70%">
+              <td *ngIf="!this.isProposal" class="col_title">
                 {{nameColumn ? element[nameColumn] : element[titleColumn]}}
               </td>
-              <td style="flex-basis:15%">
+              <td class="col_number">
                 {{element[countColumn]}}
               </td>
-              <td style="flex-basis:15%" *ngIf="this.gini">
+              <td class="col_number" *ngIf="this.gini">
                 {{this.gini.contributions[i] | number:'1.5' }}
               </td>
             </tr>

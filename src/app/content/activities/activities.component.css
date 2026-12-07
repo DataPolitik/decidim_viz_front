@@ -1,49 +1,119 @@
-#summary{
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  /* Keep the counts apart; on narrow windows they wrap onto a second line. */
-  gap: 8px 40px;
-  padding: 0 16px;
+/* ---- Summary: one tile per count ---- */
+#general_stats{
+  padding: 0 var(--dv-space-5);
 }
 
+#summary{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--dv-space-4);
+  padding: 0;
+}
+
+#summary > p{
+  display: flex;
+  flex-direction: column;
+  gap: var(--dv-space-1);
+  margin: 0;
+  padding: var(--dv-space-4) var(--dv-space-5);
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius);
+  box-shadow: var(--dv-shadow-sm);
+  color: var(--dv-text-muted);
+}
+
+#summary > p fa-icon{
+  color: var(--dv-brand);
+  font-size: 1.1rem;
+}
+
+#summary .stat_value{
+  font-size: var(--dv-text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--dv-gray-900);
+}
+
+#summary .stat_label{
+  font-size: var(--dv-text-sm);
+  color: var(--dv-text-muted);
+}
+
+#summary > p.not_available{
+  justify-content: center;
+  font-size: var(--dv-text-sm);
+}
+
+/* ---- Chart sections as cards ---- */
+#history,
+app-stats-dashboard{
+  display: block;
+}
+
+app-activities-proposals,
+app-activities-comments,
+app-stats-dashboard{
+  display: block;
+  margin: var(--dv-space-5) var(--dv-space-5) 0;
+  padding: var(--dv-space-4) var(--dv-space-5);
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius);
+  box-shadow: var(--dv-shadow-sm);
+}
+
+#featured_section + .title_with_anchor + section{
+  padding-left: 0;
+}
+
+/* ---- Date filters: a small toolbar under each chart ---- */
 #filters{
   display: flex;
-  font-size: 13px;
   justify-content: center;
+  align-items: center;
+  gap: var(--dv-space-3);
+  margin: var(--dv-space-3) var(--dv-space-5) 0;
+  padding: 0;
+  font-size: var(--dv-text-sm);
 }
 
-#filters span{
-  margin-left: 10px;
-  margin-right: 19px;
+:host ::ng-deep #filters .p-calendar{
+  width: 150px;
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius-sm);
+  background: var(--dv-surface);
+  overflow: hidden;
 }
 
-
-
-
-:host ::ng-deep .p-calendar{
-  height: 12px;
-  width: 135px;
+:host ::ng-deep #filters .p-calendar:hover{
+  border-color: var(--dv-brand);
 }
 
-:host ::ng-deep .p-calendar .p-inputtext{
+:host ::ng-deep #filters .p-calendar .p-inputtext{
   border: none;
+  padding: 0.4rem 0.6rem;
+  font-size: var(--dv-text-sm);
+  color: var(--dv-text);
+  background: transparent;
 }
 
-:host ::ng-deep .p-calendar .p-button{
+:host ::ng-deep #filters .p-calendar .p-button{
   background-color: transparent;
-  color: black;
+  color: var(--dv-accent);
   border: none;
+  width: 2.25rem;
 }
 
+:host ::ng-deep #filters .p-calendar .p-button:enabled:hover{
+  background-color: var(--dv-accent-soft);
+  color: var(--dv-accent-hover);
+}
 
 .histogram_chart{
   width: 90%;
   height: 70%;
-}
-
-p-calendar{
-  padding-top: 4px;
 }
 
 .treemap{
@@ -52,26 +122,20 @@ p-calendar{
   width: 700px;
 }
 
-#internal_navigation{
-  padding-left: 10px;
-  margin-top: 25px;
-  margin-left: 10px;
-  font-size: 15px !important;
-}
-
-.internal_navigation__text{
-  font-size: 15px;
-}
+/* ---- Back-to-top link ---- */
 .internal_navigation__link{
-  font-size: 15px;
   display: inline-block;
-  padding: 5px;
-  padding-left: 20px;
-  color:rgb(108, 117, 125);
-
+  margin: var(--dv-space-3) 0 0 var(--dv-space-5);
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: var(--dv-text-sm);
+  color: var(--dv-text-muted);
+  text-decoration: none;
 }
 
-.internal_navigation__link:link{
+.internal_navigation__link:hover{
+  background: var(--dv-gray-100);
+  color: var(--dv-accent);
   text-decoration: none;
 }
 

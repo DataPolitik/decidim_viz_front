@@ -1,6 +1,6 @@
 #filters{
   display: flex;
-  font-size: 13px;
+  font-size: var(--dv-text-sm);
   justify-content: center;
 }
 
@@ -8,7 +8,6 @@
   margin-left: 10px;
   margin-right: 19px;
 }
-
 
 .histogram_chart{
   width: 90%;
@@ -19,30 +18,48 @@
   position: inherit !important;
   height: 576px;
   width: 962px;
+  max-width: 100%;
   display: inline-block;
 }
 
+/* Each chart sits on its own card. */
 .demographic_table{
   text-align: center;
+  padding: 0 var(--dv-space-5);
+}
+
+.demographic_table > div{
+  margin-top: var(--dv-space-5);
+  padding: var(--dv-space-2) var(--dv-space-5) var(--dv-space-5);
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius);
+  box-shadow: var(--dv-shadow-sm);
+  overflow-x: auto;
+}
+
+.demographic_table h2{
+  padding-left: 0;
+  text-align: left;
 }
 
 #internal_navigation{
   padding-left: 10px;
   margin-top: 25px;
   margin-left: 10px;
-  font-size: 15px !important;
+  font-size: var(--dv-text-sm);
 }
 
 .internal_navigation__text{
-  font-size: 15px;
+  font-size: var(--dv-text-sm);
 }
+
 .internal_navigation__link{
-  font-size: 15px;
+  font-size: var(--dv-text-sm);
   display: inline-block;
   padding: 5px;
   padding-left: 20px;
-  color:rgb(108, 117, 125);
-
+  color: var(--dv-text-muted);
 }
 
 .internal_navigation__link:link{
@@ -60,11 +77,13 @@
   display: inline-block;
 }
 
-
 .graph_element{
-  margin-top: 150px;
+  margin-top: var(--dv-space-5);
 }
 
 .additional_info a{
+  margin-left: var(--dv-space-1);
+  font-size: var(--dv-text-base);
+  color: var(--dv-accent);
   text-decoration: none;
 }
