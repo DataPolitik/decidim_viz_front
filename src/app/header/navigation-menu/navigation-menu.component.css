@@ -32,7 +32,7 @@
 :host ::ng-deep #header_content .p-tabmenu .p-tabmenu-nav .p-tabmenuitem.p-highlight .p-menuitem-link{
   background: transparent;
   color: var(--dv-accent);
-  border-bottom-color: var(--dv-accent);
+  border-bottom-color: var(--dv-brand);
 }
 
 :host ::ng-deep #header_content .p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link:not(.p-disabled):focus{

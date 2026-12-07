@@ -20,11 +20,15 @@
   --dv-gray-800: #1e293b;
   --dv-gray-900: #0f172a;
 
-  /* Accent (the one brand colour) */
-  --dv-accent: #0e7490;
-  --dv-accent-hover: #155e75;
-  --dv-accent-soft: #e6f4f7;
-  --dv-accent-ring: rgba(14, 116, 144, 0.25);
+  /* Brand turquoise. Use it for marks, fills, underlines and the wordmark;
+     it is too light for body text on white (2.2:1). */
+  --dv-brand: #13c2c7;
+
+  /* Accent: the same hue, dark enough for text and links on white (4.8:1). */
+  --dv-accent: #0b7f83;
+  --dv-accent-hover: #09686b;
+  --dv-accent-soft: #e7f9fa;
+  --dv-accent-ring: rgba(19, 194, 199, 0.35);
 
   /* Semantic colours */
   --dv-bg: var(--dv-gray-50);
@@ -115,7 +119,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--dv-accent);
+  outline: 2px solid var(--dv-brand);
   outline-offset: 2px;
 }
 
@@ -195,7 +199,7 @@ section {
 /* TabView */
 .p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
   color: var(--dv-accent);
-  border-color: var(--dv-accent);
+  border-color: var(--dv-brand);
 }
 
 .p-tabview .p-tabview-nav li .p-tabview-nav-link:not(.p-disabled):focus {
@@ -216,7 +220,7 @@ section {
 .p-inputtext:enabled:hover,
 .p-dropdown:not(.p-disabled):hover,
 .p-checkbox .p-checkbox-box:hover {
-  border-color: var(--dv-accent);
+  border-color: var(--dv-brand);
 }
 
 /* Checkbox */
